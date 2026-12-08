@@ -12,7 +12,9 @@ const SEA_LENGTHS = [1, 0.96, 0.88, 0.64, 0.92, 0.4];
 
 /** The app icon made into a page: the name set huge in soft glyphs, over
     the lines of a note with a humpback gliding beneath them, seen through
-    moving water. The pointer rings the lines and pushes the glyphs. */
+    moving water. The pointer rings the lines and pushes the glyphs. The
+    lede and `children` (the download button) come straight after the name
+    at every width, so the button is in the first screen on a phone too. */
 export function SwimHero({ tagline, children }: { tagline?: ReactNode; children: ReactNode }) {
   return (
     <section className="relative overflow-x-clip">
@@ -21,12 +23,13 @@ export function SwimHero({ tagline, children }: { tagline?: ReactNode; children:
           <LiveText text="Gasp" />
         </h1>
 
-        <div className="relative z-10 order-4 mt-8 lg:order-2 lg:mt-6">
+        <div className="relative z-10 order-2 mt-6">
           <p className="lede max-w-[26rem] text-ink sm:text-2xl lg:max-w-[40%]">
             A Markdown editor optimized for speed and efficiency.
             <Caret />
           </p>
           {tagline && <div className="mt-3 -ml-2">{tagline}</div>}
+          <div className="mt-6">{children}</div>
         </div>
 
         <div className="relative order-3 mt-10">
@@ -46,7 +49,6 @@ export function SwimHero({ tagline, children }: { tagline?: ReactNode; children:
           </div>
         </div>
 
-        <div className="relative z-10 order-5 mt-10">{children}</div>
       </div>
     </section>
   );
